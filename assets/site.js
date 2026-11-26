@@ -21,9 +21,9 @@ const CONFIG = {
     { name: "Midi", open: "12:00", close: "14:00", lastBooking: "13:30" },
     { name: "Soir", open: "19:00", close: "22:00", lastBooking: "21:30" }
   ],
-  // Samedi (6) et dimanche (0) : ouverts sauf en octobre et novembre
+  // Samedi (6) et dimanche (0) : fermés toute l'année (ouvert du lundi au vendredi)
   WEEKEND_DAYS: [0, 6],
-  WEEKEND_SEASON_MONTHS: [1, 2, 3, 4, 5, 6, 7, 8, 9, 12],   // week-ends ouverts sauf octobre et novembre
+  WEEKEND_SEASON_MONTHS: [],   // aucun mois : fermé le week-end toute l'année
   MAX_GUESTS_ONLINE: 12,                // au-delà : on invite à téléphoner
   // Statistiques de visite sans cookie, envoyées au tableau de bord K'Odin
   TRACK_URL: "https://k-odin.base44.app/functions/trackSiteEvent",
