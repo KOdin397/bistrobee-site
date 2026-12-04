@@ -1,7 +1,8 @@
 /* Bistrobee — Offres du moment
    Pour ajouter une offre : copiez un bloc { ... }, changez le texte et les dates.
    Elle s'affiche toute seule entre "debut" et "fin" (format AAAA-MM-JJ),
-   et apparaît en « Bientôt » 45 jours avant son début. Une fois la date de fin passée, elle disparaît. */
+   et apparaît en « Bientôt » 45 jours avant son début. Une fois la date de fin passée, elle disparaît.
+   Mettre afficher: false pour cacher une offre sans la supprimer. */
 window.BB_OFFRES = [
   {
     id: "fondue",
@@ -17,6 +18,7 @@ window.BB_OFFRES = [
   },
   {
     id: "afterwork",
+    afficher: false,
     titre: "After work du jeudi",
     quand: "Chaque jeudi, 18h-21h",
     prix: "",
@@ -29,6 +31,7 @@ window.BB_OFFRES = [
   },
   {
     id: "galette",
+    afficher: false,
     titre: "Galette des rois",
     quand: "En janvier",
     prix: "",
@@ -49,7 +52,7 @@ window.BB_OFFRES = [
     var d = day(o.debut), f = day(o.fin);
     var state = today < d ? ((d - today) / 864e5 <= 45 ? "soon" : "hidden") : (today > f ? "hidden" : "now");
     return Object.assign({ state: state, d: d }, o);
-  }).filter(function (o) { return o.state !== "hidden"; })
+  }).filter(function (o) { return o.state !== "hidden" && o.afficher !== false; })
     .sort(function (a, b) { return (a.state === b.state ? a.d - b.d : (a.state === "now" ? -1 : 1)); });
 
   var card = function (o) {

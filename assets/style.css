@@ -692,3 +692,8 @@ html.v-lock{overflow:hidden}
 .sem-gal img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
 .sem-gal figcaption{font-size:.88rem;color:var(--muted);margin-top:8px}
 .ev-rows .sem-gal img{height:auto!important;aspect-ratio:3/2!important;object-fit:cover}
+
+.of-grid>.of-card:only-child{grid-column:1/-1;max-width:900px;width:100%;margin-inline:auto;flex-direction:row}
+.of-grid>.of-card:only-child .of-img{flex:0 0 46%;aspect-ratio:auto;min-height:320px}
+.of-grid>.of-card:only-child .of-body{align-content:center;padding:34px 38px}
+@media (max-width:760px){.of-grid>.of-card:only-child{flex-direction:column}.of-grid>.of-card:only-child .of-img{aspect-ratio:4/3;min-height:0}}
