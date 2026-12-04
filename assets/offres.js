@@ -18,7 +18,6 @@ window.BB_OFFRES = [
   },
   {
     id: "afterwork",
-    afficher: false,
     titre: "After work du jeudi",
     quand: "Chaque jeudi, 18h-21h",
     prix: "",
