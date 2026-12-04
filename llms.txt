@@ -1,0 +1,19 @@
+# Bistrobee
+
+> Restaurant bistronomique à Dardilly, Porte de Lyon (A6, sortie 33), au nord de Lyon, dans l'hôtel B&B Lyon Nord. Cuisine maison de saison, terrasse sur jardin, parking gratuit, 16 Superchargeurs Tesla. Anciennement Jardin & Company.
+
+- Adresse : Allée du Camping International, Porte de Lyon, 69570 Dardilly
+- Téléphone : 04 72 17 29 04
+- Ouvert du lundi au vendredi, midi et soir. Fermé le week-end.
+- Réservation : https://bistrobee.fr/#reserver
+
+## Pages principales
+
+- [Accueil](https://bistrobee.fr/)
+- [La carte et les menus](https://bistrobee.fr/carte.html)
+- [Offres du moment](https://bistrobee.fr/offres.html)
+- [Séminaires et réunions](https://bistrobee.fr/seminaires.html)
+- [Déjeuner d'affaires près de Techlid](https://bistrobee.fr/dejeuner-techlid.html)
+- [Restaurant à Dardilly](https://bistrobee.fr/restaurant-dardilly.html)
+- [Superchargeurs Tesla](https://bistrobee.fr/superchargeurs-tesla.html)
+- [English version](https://bistrobee.fr/en/index.html)

@@ -58,6 +58,7 @@ p{margin:0}
 .hero{position:relative;height:min(820px,90vw);min-height:420px;background:#555 url("https://cdn.jsdelivr.net/gh/KOdin397/bistrobee-site@73604e1a4714d1d5ac8d514372e84107ecc707cc/assets/hero.jpg"), url("hero.jpg") center/cover no-repeat;display:grid;place-items:center;text-align:center;color:#fff}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.45))}
 .hero .in{position:relative;display:grid;gap:4px;padding-inline:16px;transform:translateY(-6%)}
+.hero h1 .kicker{display:block;font-family:var(--f-body);line-height:1.4;margin-bottom:.35em}
 .hero .kicker{font-weight:700;font-size:clamp(.8rem,1.2vw,1rem);letter-spacing:.06em;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.35)}
 .hero h1{font-family:var(--f-serif);font-weight:400;font-size:clamp(2.8rem,5.4vw,4.4rem);line-height:1.15;margin:0;text-shadow:0 2px 14px rgba(0,0,0,.35)}
 .hero .btn-olive{justify-self:center;margin-top:22px}
