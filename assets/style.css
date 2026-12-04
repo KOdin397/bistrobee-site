@@ -678,3 +678,17 @@ html.v-lock{overflow:hidden}
 .sem-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
 .sem-list li{padding-left:22px;position:relative}
 .sem-list li::before{content:"";position:absolute;left:0;top:.7em;width:10px;height:1.5px;background:#C9973A}
+
+.sem-cap{max-width:1180px;margin-inline:auto;display:grid;gap:14px}
+.sem-cap h2{font-family:var(--f-title);font-weight:400;font-size:clamp(1.6rem,3vw,2.2rem);color:var(--ink);margin:0}
+.sem-tw{overflow-x:auto;margin-top:8px}
+.sem-table{width:100%;border-collapse:collapse;font-size:.95rem;min-width:560px}
+.sem-table th{background:#111214;color:#FDDA94;text-align:left;font-weight:600;letter-spacing:.06em;font-size:.8rem;text-transform:uppercase;padding:12px 14px}
+.sem-table td{padding:12px 14px;border-bottom:1px solid var(--line)}
+.sem-table tbody tr:nth-child(odd){background:var(--grey-bg)}
+.sem-note{font-size:.85rem;color:var(--muted)}
+.sem-gal{max-width:1180px;margin-inline:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.sem-gal figure{margin:0}
+.sem-gal img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+.sem-gal figcaption{font-size:.88rem;color:var(--muted);margin-top:8px}
+.ev-rows .sem-gal img{height:auto!important;aspect-ratio:3/2!important;object-fit:cover}
