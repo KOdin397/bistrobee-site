@@ -24,6 +24,13 @@ const CONFIG = {
   // Samedi (6) et dimanche (0) : fermés toute l'année (ouvert du lundi au vendredi)
   WEEKEND_DAYS: [0, 6],
   WEEKEND_SEASON_MONTHS: [],   // aucun mois : fermé le week-end toute l'année
+  // Fermetures exceptionnelles (fêtes) : date → services fermés, bloqués à la réservation
+  CLOSED_SERVICES: {
+    "2026-12-24": ["Soir"],
+    "2026-12-25": ["Midi", "Soir"],
+    "2026-12-31": ["Soir"],
+    "2027-01-01": ["Midi", "Soir"]
+  },
   MAX_GUESTS_ONLINE: 12,                // au-delà : on invite à téléphoner
   // Statistiques de visite sans cookie, envoyées au tableau de bord K'Odin
   TRACK_URL: "https://k-odin.base44.app/functions/trackSiteEvent",
@@ -117,13 +124,14 @@ document.addEventListener("click", function (e) {
         if (EN) { const h12 = h % 12 || 12; return h12 + (mi ? ":" + String(mi).padStart(2, "0") : "") + (h < 12 ? "am" : "pm"); }
         return h + "h" + (mi ? String(mi).padStart(2, "0") : ""); };
       const DAYS = T(["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"], ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]);
-      const closedToday = isClosed(n.dow, month);
-      const cur = !closedToday && CONFIG.SERVICES.find(s => n.min >= toMin(s.open) && n.min < toMin(s.close));
+      const holiday = (CONFIG.CLOSED_SERVICES || {})[n.date] || [];
+      const closedToday = isClosed(n.dow, month) || holiday.length >= CONFIG.SERVICES.length;
+      const cur = !closedToday && CONFIG.SERVICES.find(s => !holiday.includes(s.name) && n.min >= toMin(s.open) && n.min < toMin(s.close));
       let text;
       if (cur) {
         text = T(`Cuisine ouverte · jusqu'à ${hh(toMin(cur.close))}`, `Kitchen open · until ${hh(toMin(cur.close))}`);
       } else {
-        const later = !closedToday && CONFIG.SERVICES.find(s => n.min < toMin(s.open));
+        const later = !closedToday && CONFIG.SERVICES.find(s => !holiday.includes(s.name) && n.min < toMin(s.open));
         if (later) {
           text = T(`Cuisine fermée · réouverture à ${hh(toMin(later.open))}`, `Kitchen closed · reopens at ${hh(toMin(later.open))}`);
         } else {
@@ -131,7 +139,8 @@ document.addEventListener("click", function (e) {
           let label = "";
           for (let k = 1; k <= 7; k++) {
             const d = new Date(base); d.setDate(base.getDate() + k);
-            if (!isClosed(d.getDay(), d.getMonth() + 1)) { label = k === 1 ? T("demain", "tomorrow") : DAYS[d.getDay()]; break; }
+            const dIso = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+            if (!isClosed(d.getDay(), d.getMonth() + 1) && !((CONFIG.CLOSED_SERVICES || {})[dIso] || []).includes(CONFIG.SERVICES[0].name)) { label = k === 1 ? T("demain", "tomorrow") : DAYS[d.getDay()]; break; }
           }
           const first = hh(toMin(CONFIG.SERVICES[0].open));
           text = EN ? (closedToday ? "Closed today" : "Kitchen closed") + ` · reopens ${label} at ${first}` : (closedToday ? "Fermé aujourd'hui" : "Cuisine fermée") + ` · réouverture ${label} à ${first}`;
@@ -157,8 +166,11 @@ document.addEventListener("click", function (e) {
     if (!dateIn.value) return;
     const d = new Date(dateIn.value + "T12:00:00");
     const n = parisNow();
-    if (isClosed(d.getDay(), d.getMonth() + 1)) { timeSel.innerHTML = `<option value="">${T("Fermé le week-end en octobre et novembre", "Closed at weekends in October and November")}</option>`; return; }
+    if (isClosed(d.getDay(), d.getMonth() + 1)) { timeSel.innerHTML = `<option value="">${T("Fermé le samedi et le dimanche", "Closed on Saturdays and Sundays")}</option>`; return; }
+    const blocked = (CONFIG.CLOSED_SERVICES || {})[dateIn.value] || [];
+    if (blocked.length >= CONFIG.SERVICES.length) { timeSel.innerHTML = `<option value="">${T("Fermé ce jour (fêtes de fin d'année)", "Closed this day (holidays)")}</option>`; return; }
     CONFIG.SERVICES.forEach(s => {
+      if (blocked.includes(s.name)) return;
       const g = document.createElement("optgroup"); g.label = T(s.name, s.name === "Midi" ? "Lunch" : "Dinner");
       for (let m = toMin(s.open); m <= toMin(s.lastBooking); m += 15) {
         if (dateIn.value === n.date && m <= n.min + 30) continue;
@@ -209,6 +221,11 @@ document.addEventListener("click", function (e) {
       }
       if (kind === "reservation" && guests && +guests.value > CONFIG.MAX_GUESTS_ONLINE) {
         say(form, T(`Pour un groupe de plus de ${CONFIG.MAX_GUESTS_ONLINE} personnes, appelez-nous au <strong>${CONFIG.PHONE}</strong>.`, `For groups of more than ${CONFIG.MAX_GUESTS_ONLINE}, please call us on <strong>+33 4 72 17 29 04</strong>.`), true); return;
+      }
+      if (kind === "reservation" && dateIn && timeSel) {
+        const blocked = (CONFIG.CLOSED_SERVICES || {})[dateIn.value] || [];
+        const svc = CONFIG.SERVICES.find(s => timeSel.value && toMin(timeSel.value) >= toMin(s.open) && toMin(timeSel.value) <= toMin(s.close));
+        if (svc && blocked.includes(svc.name)) { say(form, T("Le restaurant est fermé sur ce service en raison des fêtes. Merci de choisir un autre créneau.", "The restaurant is closed for this service over the holidays. Please choose another time."), true); return; }
       }
       if ($(".hp input", form) && $(".hp input", form).value) return; // robot
       if (!configured) {
